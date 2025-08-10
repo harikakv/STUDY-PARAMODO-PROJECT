@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  background: url('https://wallpapers.com/images/featured/cute-light-blue-background-pt0tnt7g7p9uzkwp.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  overflow: hidden;
+}
+
+.app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.header-text {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  font-size: 2.5rem;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(0,0,0,0.3);
+}
+
+/* Soft Glass Cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(4px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  border-radius: 20px;
+  padding: 30px;
+}
+
+/* Timer Styles */
+.timer {
+  text-align: center;
+  width: 420px;
+}
+
+.time-display {
+  font-size: 8rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.mode-buttons {
+  margin-top: 20px;
+}
+
+.mode-btn {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  padding: 10px 18px;
+  margin: 0 6px;
+  border-radius: 30px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.mode-btn.active {
+  background: rgba(255,255,255,0.2);
+}
+
+.control-buttons button {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  padding: 10px 20px;
+  margin: 10px 5px 0;
+  border-radius: 25px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.mode-btn:hover,
+.control-buttons button:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+/* Task Planner Styles */
+.task-planner {
+  width: 420px;
+  display: flex;
+  flex-direction: column;
+  height: 500px;
+}
+
+.task-planner h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+.task-input {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.task-input input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  color:black ;
+}
+
+.add-icon {
+  font-size: 1.4rem;
+  margin-left: 10px;
+  cursor: pointer;
+  color: white;
+}
+
+.add-icon:hover {
+  color: #f1f1f1;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  color: black;
+  overflow-y: auto; /* Only task list scrolls */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.3) transparent;
+
+  /* Soft fade effect at top/bottom */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.task-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.task-list::-webkit-scrollbar-thumb {
+  background-color: rgba(255,255,255,0.3);
+  border-radius: 3px;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: black;
+  margin-bottom: 12px;
+  font-size: 1.15rem;
+}
+
+.task-list input[type="checkbox"] {
+  transform: scale(1.3);
+}
+
+.task-list span {
+  flex: 1;
+}
+
+.delete-icon {
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: rgba(57, 54, 54, 0.674);
+  transition: color 0.2s;
+}
+
+
+.main-container {
+  position: fixed;
+  bottom: 30px; 
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 40px;
+  padding: 20px;
+}
+
+
+/* Make task text more visible */
+.task-list li span {
+  flex: 1;
+  font-weight: 500;
+  color: rgba(255,255,255,0.95);
+  text-shadow: 0 0 3px rgba(0,0,0,0.3);
+}
+
+/* Compact timer for bottom placement */
+.timer {
+  text-align: center;
+  width: 380px;
+}
+
+.time-display {
+  font-size: 6rem; /* bottom placement */
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+/* ===== Button Hover Pop Effect ===== */
+.mode-btn,
+.control-buttons button,
+.add-icon,
+.delete-icon {
+  transition: all 0.25s ease;
+}
+
+.mode-btn:hover,
+.control-buttons button:hover {
+  transform: scale(1.08);
+  background: rgba(255,255,255,0.25);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.add-icon:hover,
+.delete-icon:hover {
+  transform: scale(1.2);
+  color: rgba(19, 1, 1, 0.51);
+}
+
+/* ===== Task Planner Input & List Style ===== */
+.task-input input {
+  background: rgba(255,255,255,0.95);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  padding: 10px;
+  color: #333;
+  font-weight: 500;
+}
+
+.task-list li {
+  background: rgba(255, 255, 255, 0.803);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #333;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.task-list span {
+  flex: 1;
+  color: #333 !important; 
+}
+
+.task-list input[type="checkbox"] {
+  transform: scale(1.3);
+}
+
+.task-input {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px; 
+  padding-bottom: 8px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.6); 
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
